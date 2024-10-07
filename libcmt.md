@@ -16,7 +16,7 @@ The `build` step has the objective of creating a python module for libcmt.
 To achieve this we'll use `libcmt/ffi.h` and the script below.
 Paths may need adjustments.
 
-```
+```py
 import os
 from cffi import FFI
 
@@ -43,7 +43,7 @@ Better yet would be to wrap these functions into a more "pythonic" API.
 
 `LD_LIBRARY_PATH=libcmt-0.1.0/lib/ python`
 
-```
+```py
 #!/usr/bin/env python
 
 # run this file only after building pycmt!
@@ -69,7 +69,7 @@ Common errors such as the one below indicate that python couldn't find libcmt,
 make sure `LD_LIBRARY_PATH` points to the correct directory, or better yet, link
 against the static library.
 
-```
+```py
 >>> import pycmt
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -83,18 +83,18 @@ Go is able to include C headers directly with cgo.
 The application can be compiled with: `go build main.go`.
 Assuming that the mock was installed at `./libcmt-0.1.0`.
 For the actual risc-v binaries, use:
-```
+```sh
 CC=riscv64-linux-gnu-gcc-12 CGO_ENABLED=1 GOOS=linux GOARCH=riscv64 go build
 ```
 
 In Debian, the cross compiler can be obtained with: 
-```
+```sh
 apt-get install crossbuild-essential-riscv64 gcc-12-riscv64-linux-gnu g++-12-riscv64-linux-gnu
 ```
 
 (Code below is for demonstration purposes and not intended for production)
 
-```
+```go
 package main
 
 /*
@@ -154,14 +154,14 @@ Rust interop with C requires bindings to be generated, we'll use bindgen to
 accomplish this.
 
 Create the initial directory layout with `cargo`, then add the library to it:
-```
+```sh
 cargo init --bin cmt
 # download the library and extract it into cmt/libcmt-0.1.0
 cd cmt
 ```
 
 Generate the bindings, execute:
-```
+```sh
 # join all header files into one.
 cat libcmt-0.1.0/include/libcmt/*.h > src/libcmt.h
 
@@ -170,7 +170,7 @@ bindgen src/libcmt.h -o src/bindings.rs --allowlist-function '^cmt_.*' --allowli
 ```
 
 Include the bindings to the project, add the following to: `src/lib.rs`
-```
+```rs
 #![allow(non_upper_case_globals)]
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
@@ -179,7 +179,7 @@ include!("bindings.rs");
 ```
 
 Tell cargo to link with the C library, add the following to: `build.rs`
-```
+```rs
 fn main() {
     println!("cargo:rustc-link-search=libcmt-0.1.0/lib");
     println!("cargo:rustc-link-lib=cmt");
@@ -187,7 +187,7 @@ fn main() {
 ```
 
 An example of the raw calls to C, add the following to: `src/main.rs`
-```
+```rs
 use std::mem;
 
 fn main() {
