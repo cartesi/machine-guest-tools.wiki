@@ -279,3 +279,70 @@ int cmt_emit_output4(cmt_rollup_t *,
 	const cmt_256_t *arg3,
 	const cmt_buf_t *bytes);
 ```
+
+```c
+
+// advance decode could look something like this using: https://github.com/mhw0/libethc
+typedef struct {
+	uint64_t chain_id;
+	char app_contract[2*CMT_ADDRESS_LENGTH+1];
+	char msg_sender[2*CMT_ADDRESS_LENGTH+1];
+	uint64_t block_number;
+	uint64_t block_timestamp;
+	mp_int prev_randao;
+	uint64_t index;
+	size_t payload_length;
+	void *payload_data;
+} advance_t;
+
+void decode_advance(cmt_rollup_t *rollup, advance_t *advance) {
+	struct eth_abi abi[1] = {0};
+	if (eth_abi_init(abi, ETH_ABI_DECODE) != ETH_OK
+		cmt_rollup_reject(rollup);
+	if (eth_abi_uint64(abi, &advance->chain_id) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_address(abi, &advance->app_contract) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_address(abi, &advance->msg_sender) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_uint64(abi, &advance->block_number) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_uint64(abi, &advance->block_timestamp) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_mpint(abi, &advance->prev_randao) != ETH_OK)
+		cmt_rollup_reject(rollup);
+	if (eth_abi_uint64(abi, &advance->index) != ETH_OK)
+		cmt_rollup_reject(rollup);
+
+	// how long?
+	advance->payload_length = 2 << 20UL;
+	advance->payload = malloc(max); // maximum of 2MB
+	if (advance->payload == NULL)
+		cmt_rollup_reject(rollup);
+
+	if (eth_abi_bytes(abi, advance->payload, &advance->payload_length) != ETH_OK)
+		cmt_rollup_reject(rollup);
+
+	return abi;
+}
+
+// and the main loop like this
+int main() {
+	cmt_buf_t tx[1], rx[1];
+	cmt_rollup_t R[1];
+
+	if (cmt_rollup_init(R, tx) < 0)
+		exit(1);
+
+	for (int req_type; (req_type = cmt_rollup_wait_for_input(R, rx)) < 0; ) {
+		switch (req_type) {
+		case ADVANCE:
+			decode_advance(R, advance);
+			break;
+
+		case INSPECT:
+			break;
+		}
+	}
+}
+```
