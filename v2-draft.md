@@ -194,6 +194,7 @@ int           cmt_rollup_emit_report     (cmt_rollup_t *, size_t length, const v
 // abi got new types: an ABI writter and ABI reader. Their main purpose is to
 // simplify buffer size calculations. They also make the API a bit more discoverable.
 // `bytes_s` and `bytes_d` got reworked and renamed to something more descriptive.
+// NOTE: this may be removed in favor of a separate lib, TBD.
 typedef struct {
 	// ...
 	int stub;
