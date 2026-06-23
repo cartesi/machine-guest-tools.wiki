@@ -281,6 +281,61 @@ int cmt_emit_output4(cmt_rollup_t *,
 ```
 
 ```c
+// memory layouts
+typedef struct {
+	uint8_t funsel[4];
+	uint8_t arg0[32];
+	uint8_t offset[32];
+	uint8_t length[32];
+	uint8_t data[];
+} cmt_output1;
+
+typedef struct {
+	uint8_t funsel[4];
+	uint8_t arg0[32];
+	uint8_t arg1[32];
+	uint8_t offset[32];
+	uint8_t length[32];
+	uint8_t data[];
+} cmt_output2;
+
+typedef struct {
+	uint8_t funsel[4];
+	uint8_t arg0[32];
+	uint8_t arg1[32];
+	uint8_t arg2[32];
+	uint8_t offset[32];
+	uint8_t length[32];
+	uint8_t data[];
+} cmt_output3;
+
+typedef struct {
+	uint8_t funsel[4];
+	uint8_t arg0[32];
+	uint8_t arg1[32];
+	uint8_t arg2[32];
+	uint8_t arg3[32];
+	uint8_t offset[32];
+	uint8_t length[32];
+	uint8_t data[];
+} cmt_output4;
+
+typedef struct {
+	uint8_t funsel[4];
+	uint8_t chain_id[32];
+	uint8_t app_contract[32]; // read as [20]
+	uint8_t msg_sender[32];   // read as [20]
+	uint8_t block_number[32];
+	uint8_t block_timestamp[32];
+	uint8_t prev_randao[32];
+	uint8_t index[32];
+	uint8_t offset[32];
+	uint8_t length[32];
+	void    data[];
+} cmt_advance_t;
+```
+
+```c
 
 // advance decode could look something like this using: https://github.com/mhw0/libethc
 typedef struct {
