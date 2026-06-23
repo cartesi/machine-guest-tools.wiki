@@ -1,3 +1,133 @@
+# New APIs
+
+```c
+#ifndef CMT_H
+#define CMT_H
+#include "libcmt/abi.h"
+#include"rollup.h"
+
+// notice variants -------------------------------------------------------------
+int cmt_emit_notice(
+	cmt_rollup_t *me,
+	cmt_buf_t *data
+);
+
+int cmt_emit_notice1(
+	cmt_rollup_t *me,
+	cmt_abi_u256_t *arg1,
+	cmt_buf_t *data
+);
+
+int cmt_emit_notice2(
+	cmt_rollup_t *me,
+	cmt_abi_u256_t *arg1,
+	cmt_abi_u256_t *arg2,
+	cmt_buf_t *data
+);
+
+int cmt_emit_notice3(
+	cmt_rollup_t *me,
+	cmt_abi_u256_t *arg1,
+	cmt_abi_u256_t *arg2,
+	cmt_abi_u256_t *arg3,
+	cmt_buf_t *data
+);
+
+// call voucher variants -------------------------------------------------------
+int cmt_emit_call_voucher(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *destination,
+	cmt_abi_u256_t *value,
+	cmt_buf_t *data
+);
+
+int cmt_emit_call_voucher1(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *destination,
+	cmt_abi_u256_t *value,
+	cmt_abi_u256_t *arg1,
+	cmt_buf_t *data
+);
+
+// delegate call voucher variants ----------------------------------------------
+int cmt_emit_delegate_call_voucher(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *destination,
+	cmt_buf_t *data
+);
+
+int cmt_emit_delegate_call_voucher1(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *destination,
+	cmt_abi_u256_t *arg1,
+	cmt_buf_t *data
+);
+
+int cmt_emit_delegate_call_voucher2(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *destination,
+	cmt_abi_u256_t *arg1,
+	cmt_abi_u256_t *arg2,
+	cmt_buf_t *data
+);
+
+// ether transfers variants ----------------------------------------------------
+int cmt_emit_ether_transfer(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *value,
+	cmt_buf_t *data
+);
+
+int cmt_emit_ether_transfer1(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *value,
+	cmt_abi_u256_t *arg1,
+	cmt_buf_t *data
+);
+
+// erc-20 transfers variants ---------------------------------------------------
+int cmt_emit_erc20_transfer(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *token,
+	cmt_abi_u256_t *value,
+	cmt_buf_t *data
+);
+
+// erc-721 transfers variants --------------------------------------------------
+int cmt_emit_erc721_transfer(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *token,
+	cmt_abi_u256_t *token_id,
+	cmt_buf_t *data
+);
+
+// erc-1155 single transfers ---------------------------------------------------
+int cmt_emit_erc1155_single_transfer(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *token,
+	cmt_abi_u256_t *token_id,
+	cmt_buf_t *data
+);
+
+// erc-1155 batch transfers ----------------------------------------------------
+int cmt_emit_erc1155_batch_transfer(
+	cmt_rollup_t *me,
+	cmt_abi_address_t *recipient,
+	cmt_abi_u256_t *token,
+	cmt_abi_u256_t *token_id,
+	cmt_buf_t *data
+);
+
+#endif /* CMT_H */
+```
+
+# Ideas for the future
+
 ```c
 // htif.h ----------------------------------------------------------------------
 // For internal usage, lib exports only ADVANCE & INSPECT?
