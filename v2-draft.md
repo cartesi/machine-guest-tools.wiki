@@ -331,7 +331,7 @@ typedef struct {
 	uint8_t index[32];
 	uint8_t offset[32];
 	uint8_t length[32];
-	void    data[];
+	uint8_t data[];
 } cmt_advance_t;
 ```
 
